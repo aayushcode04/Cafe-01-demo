@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Brew & Co. | Artisan Cafe</title>
+  <!-- Google Fonts + Font Awesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #FEFAF5;
+      color: #2E241F;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .logo {
+      font-family: 'Playfair Display', serif;
+    }
+
+    /* custom scroll */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #EEDCC9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #B87C4F;
+      border-radius: 12px;
+    }
+
+    /* navigation */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 248, 240, 0.96);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+      padding: 0.8rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      font-weight: 500;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #9B5E2C;
+      letter-spacing: -0.5px;
+    }
+    .logo i {
+      color: #C2824A;
+      margin-right: 6px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: #3F2E24;
+      font-weight: 500;
+      transition: 0.2s;
+      font-size: 1rem;
+      position: relative;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      color: #B45F2B;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0%;
+      height: 2px;
+      background: #D49C6C;
+      transition: 0.2s;
+    }
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    /* mobile menu */
+    .menu-toggle {
+      display: none;
+      font-size: 1.7rem;
+      cursor: pointer;
+      color: #6B3E1C;
+    }
+
+    /* sections general */
+    section {
+      padding: 5rem 2rem;
+    }
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+    .section-title {
+      font-size: 2.6rem;
+      margin-bottom: 2rem;
+      text-align: center;
+      font-weight: 600;
+      color: #3B2A1F;
+      position: relative;
+    }
+    .section-title:after {
+      content: '';
+      display: block;
+      width: 70px;
+      height: 3px;
+      background: #D9A066;
+      margin: 0.7rem auto 0;
+      border-radius: 3px;
+    }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(107deg, #F3E9DE 0%, #F7EDE2 100%);
+      border-radius: 0 0 40px 40px;
+      margin: 0 1rem 1rem 1rem;
+      padding: 4rem 2rem;
+      text-align: center;
+    }
+    .hero-content h1 {
+      font-size: 3.6rem;
+      font-weight: 700;
+      color: #5C3A21;
+    }
+    .hero-content p {
+      font-size: 1.2rem;
+      max-width: 600px;
+      margin: 1rem auto;
+      color: #6D4C38;
+    }
+    .btn {
+      display: inline-block;
+      background: #A76E3C;
+      color: white;
+      padding: 0.8rem 2rem;
+      border-radius: 40px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+    .btn:hover {
+      background: #8B542C;
+      transform: translateY(-3px);
+      box-shadow: 0 12px 20px rgba(0,0,0,0.1);
+    }
+
+    /* Menu Grid */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-top: 1rem;
+    }
+    .menu-card {
+      background: white;
+      border-radius: 28px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      box-shadow: 0 12px 24px -12px rgba(0,0,0,0.08);
+      backdrop-filter: blur(2px);
+    }
+    .menu-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 30px 35px -18px rgba(0,0,0,0.2);
+    }
+    .menu-img {
+      height: 200px;
+      overflow: hidden;
+    }
+    .menu-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s;
+    }
+    .menu-card:hover .menu-img img {
+      transform: scale(1.03);
+    }
+    .menu-info {
+      padding: 1.4rem;
+    }
+    .menu-info h3 {
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+    .menu-desc {
+      color: #6A4E38;
+      margin: 0.5rem 0;
+      font-size: 0.9rem;
+    }
+    .price {
+      font-weight: 800;
+      font-size: 1.3rem;
+      color: #C17B42;
+      margin-top: 10px;
+    }
+
+    /* reviews section */
+    .ratings-summary {
+      background: #FFF4EA;
+      padding: 1.5rem;
+      border-radius: 40px;
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+    .avg-rating {
+      font-size: 3rem;
+      font-weight: 800;
+      color: #BD7A3A;
+    }
+    .star-rating-static {
+      color: #FFB347;
+      font-size: 1.5rem;
+      letter-spacing: 4px;
+    }
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+    .review-card {
+      background: white;
+      padding: 1.3rem 1.8rem;
+      border-radius: 28px;
+      box-shadow: 0 5px 12px rgba(0,0,0,0.05);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+    }
+    .review-content {
+      flex: 1;
+    }
+    .review-name {
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+    .review-stars i {
+      color: #F5B042;
+      margin-right: 2px;
+    }
+    .review-comment {
+      margin-top: 8px;
+      color: #4F3A2C;
+    }
+    .delete-review {
+      background: none;
+      border: none;
+      font-size: 1.2rem;
+      color: #B57A48;
+      cursor: pointer;
+      transition: 0.1s;
+      padding: 6px;
+    }
+    .delete-review:hover {
+      color: #c0392b;
+    }
+
+    /* add review form */
+    .review-form {
+      background: #FCF7F2;
+      border-radius: 36px;
+      padding: 2rem;
+      margin-top: 1rem;
+    }
+    .form-group {
+      margin-bottom: 1.2rem;
+    }
+    .form-group input, .form-group textarea {
+      width: 100%;
+      padding: 12px 20px;
+      border-radius: 60px;
+      border: 1px solid #E8D5C2;
+      background: white;
+      font-family: 'Inter', sans-serif;
+      outline: none;
+      transition: 0.2s;
+    }
+    .form-group textarea {
+      border-radius: 26px;
+      resize: vertical;
+    }
+    .rating-select {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+    .star-input {
+      display: flex;
+      gap: 5px;
+      font-size: 1.8rem;
+      cursor: pointer;
+    }
+    .star-input i {
+      color: #D9C2A7;
+      transition: 0.1s;
+    }
+    .star-input i.hovered, .star-input i.selected {
+      color: #F5B042;
+    }
+
+    /* about page */
+    .about-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3rem;
+      align-items: center;
+    }
+    .about-text {
+      flex: 1;
+    }
+    .about-text p {
+      margin-bottom: 1rem;
+      line-height: 1.5;
+    }
+    .about-img {
+      flex: 1;
+      border-radius: 40px;
+      overflow: hidden;
+      box-shadow: 0 20px 30px -15px rgba(0,0,0,0.15);
+    }
+    .about-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* footer / extra */
+    footer {
+      background: #241E1A;
+      color: #EDE0D4;
+      text-align: center;
+      padding: 2rem;
+      margin-top: 2rem;
+    }
+    .social-icons {
+      margin-top: 1rem;
+      font-size: 1.4rem;
+    }
+    .social-icons a {
+      color: #CDA87C;
+      margin: 0 10px;
+      transition: 0.2s;
+    }
+
+    /* responsive */
+    @media (max-width: 860px) {
+      .menu-toggle {
+        display: block;
+      }
+      .nav-links {
+        position: fixed;
+        top: 70px;
+        left: -100%;
+        background: rgba(255, 246, 237, 0.98);
+        backdrop-filter: blur(20px);
+        width: 70%;
+        height: calc(100vh - 70px);
+        flex-direction: column;
+        gap: 2rem;
+        padding: 2rem 2rem;
+        transition: 0.3s;
+        box-shadow: 4px 0 20px rgba(0,0,0,0.05);
+        border-radius: 0 20px 20px 0;
+      }
+      .nav-links.active {
+        left: 0;
+      }
+      .hero-content h1 {
+        font-size: 2.6rem;
+      }
+      .section-title {
+        font-size: 2rem;
+      }
+    }
+    button, input, textarea {
+      font-family: inherit;
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo"><i class="fas fa-mug-hot"></i> Brew & Co.</div>
+    <div class="menu-toggle" id="mobileToggle"><i class="fas fa-bars"></i></div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <!-- HOME SECTION -->
+    <section id="home">
+      <div class="hero">
+        <div class="hero-content">
+          <h1>Where every sip tells a story</h1>
+          <p>Artisan coffee, handmade pastries & a cozy corner for your soul. Your daily ritual starts here.</p>
+          <a href="#menu" class="btn">Explore Menu <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="container" style="text-align: center; margin-top: -1rem;">
+        <p style="font-size: 1.1rem;">✨ Freshly brewed • Community vibes • Organic beans ✨</p>
+      </div>
+    </section>
+
+    <!-- MENU PAGE -->
+    <section id="menu">
+      <div class="container">
+        <h2 class="section-title">Our Signature Menu</h2>
+        <div class="menu-grid" id="menuGrid">
+          <!-- menu items dynamically but static from JS later for clarity, also embed images google/unspalsh style -->
+        </div>
+      </div>
+    </section>
+
+    <!-- REVIEWS & RATINGS PAGE -->
+    <section id="reviews">
+      <div class="container">
+        <h2 class="section-title">Sweet Words & Ratings</h2>
+        <div class="ratings-summary" id="ratingSummary">
+          <span class="avg-rating" id="avgRatingDisplay">0.0</span> / 5
+          <div class="star-rating-static" id="avgStars">☆☆☆☆☆</div>
+          <p id="totalReviewsCount">0 reviews</p>
+        </div>
+
+        <div id="reviewsList" class="review-list">
+          <!-- dynamic reviews loaded here -->
+        </div>
+
+        <div class="review-form">
+          <h3>Share your experience ✍️</h3>
+          <div class="form-group">
+            <input type="text" id="reviewName" placeholder="Your name" autocomplete="off">
+          </div>
+          <div class="form-group">
+            <div class="rating-select">
+              <span style="font-weight:500;">Your rating: </span>
+              <div class="star-input" id="starSelector">
+                <i class="far fa-star" data-value="1"></i>
+                <i class="far fa-star" data-value="2"></i>
+                <i class="far fa-star" data-value="3"></i>
+                <i class="far fa-star" data-value="4"></i>
+                <i class="far fa-star" data-value="5"></i>
+              </div>
+            </div>
+            <input type="hidden" id="selectedRating" value="0">
+          </div>
+          <div class="form-group">
+            <textarea rows="2" id="reviewComment" placeholder="Tell us about your visit..."></textarea>
+          </div>
+          <button class="btn" id="submitReviewBtn">Post Review <i class="fas fa-pen-fancy"></i></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT US PAGE -->
+    <section id="about">
+      <div class="container">
+        <h2 class="section-title">Our Story</h2>
+        <div class="about-grid">
+          <div class="about-text">
+            <p>Founded in 2023, <strong>Brew & Co.</strong> was born from a passion for slow coffee and honest gatherings. Nestled in the heart of the city, we blend modern aesthetics with rustic charm.</p>
+            <p>Every bean is ethically sourced, every pastry made from scratch. Our baristas are artists, and our space is your second living room. We believe in community, quality, and the magic of a perfect cup.</p>
+            <p><i class="fas fa-heart" style="color:#C2824A;"></i> Sustainable, warm, and always welcoming.</p>
+          </div>
+          <div class="about-img">
+            <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=600&h=400&fit=crop" alt="Cafe interior" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT / EXTRA IMPORTANT PAGE -->
+    <section id="contact">
+      <div class="container" style="text-align: center;">
+        <h2 class="section-title">Visit Us</h2>
+        <div style="background: #FCF3EA; border-radius: 48px; padding: 2rem; max-width: 700px; margin: 0 auto;">
+          <p><i class="fas fa-map-marker-alt"></i> 46 Brewery Lane, Downtown District</p>
+          <p><i class="fas fa-phone-alt"></i> +1 (555) 342-8789</p>
+          <p><i class="fas fa-clock"></i> Mon - Sun: 8:00 AM – 10:00 PM</p>
+          <p><i class="fas fa-envelope"></i> hello@brewandco.com</p>
+          <div style="margin-top: 1.5rem;">
+            <span class="btn" style="background:#A66B38;" onclick="alert('Reservation demo — perfect for your prototype ✨')">Reserve a Table</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 Brew & Co. — Artisan Cafe concept for freelancing prototype</p>
+    <div class="social-icons">
+      <a href="#"><i class="fab fa-instagram"></i></a>
+      <a href="#"><i class="fab fa-facebook"></i></a>
+      <a href="#"><i class="fab fa-twitter"></i></a>
+    </div>
+  </footer>
+
+  <script>
+    // ----------------------------- MENU DATA (with Google-style images from unsplash high-quality) -----------------
+    const menuItems = [
+      { name: "Iced Caramel Dream", desc: "Smooth cold brew with salted caramel & oat milk", price: "$5.9", img: "https://images.unsplash.com/photo-1517701604599-bb29b565090c?w=400&h=300&fit=crop" },
+      { name: "Classic Cold Coffee", desc: "Chilled & bold, hint of vanilla syrup", price: "$4.5", img: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=400&h=300&fit=crop" },
+      { name: "Spanish Latte", desc: "Creamy & sweet, served hot or iced", price: "$5.2", img: "https://images.unsplash.com/photo-1485808191679-5f86510681a2?w=400&h=300&fit=crop" },
+      { name: "Affogato", desc: "Vanilla gelato drowned in espresso shot", price: "$6.0", img: "https://images.unsplash.com/photo-1534687941688-651cbaf29f2f?w=400&h=300&fit=crop" },
+      { name: "Blueberry Muffin", desc: "Freshly baked, buttery streusel", price: "$3.2", img: "https://images.unsplash.com/photo-1607958996333-41aef7caefaa?w=400&h=300&fit=crop" },
+      { name: "Almond Croissant", desc: "Flaky, filled with almond cream", price: "$4.2", img: "https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=400&h=300&fit=crop" },
+      { name: "Veggie Avocado Toast", desc: "Sourdough, avocado, chili flakes", price: "$7.5", img: "https://images.unsplash.com/photo-1525351486363-ef6f48f8ce7c?w=400&h=300&fit=crop" },
+      { name: "Mocha Frappe", desc: "Chocolate-coffee fusion with whipped cream", price: "$5.5", img: "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=400&h=300&fit=crop" }
+    ];
+
+    function loadMenu() {
+      const menuContainer = document.getElementById('menuGrid');
+      if (menuContainer) {
+        menuContainer.innerHTML = menuItems.map(item => `
+          <div class="menu-card">
+            <div class="menu-img"><img src="${item.img}" alt="${item.name}" loading="lazy"></div>
+            <div class="menu-info">
+              <h3>${item.name}</h3>
+              <p class="menu-desc">${item.desc}</p>
+              <div class="price">${item.price}</div>
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    // --------------------------- REVIEWS + STORAGE (dynamic with ratings) --------------------------------
+    let reviews = [];
+
+    // Load initial data from localStorage or set default reviews
+    function loadReviewsFromStorage() {
+      const stored = localStorage.getItem('brewReviews');
+      if (stored) {
+        reviews = JSON.parse(stored);
+      } else {
+        reviews = [
+          { id: Date.now() + 1, name: "Emily Clark", rating: 5, comment: "The cold coffee is life-changing! Atmosphere is so peaceful. 10/10.", date: "2025-01-15" },
+          { id: Date.now() + 2, name: "Daniel Rivera", rating: 4, comment: "Great espresso and lovely music. Croissant was flaky and fresh.", date: "2025-02-10" },
+          { id: Date.now() + 3, name: "Sophia W.", rating: 5, comment: "Their iced caramel dream is legendary. Highly recommend!", date: "2025-02-20" }
+        ];
+        saveReviews();
+      }
+      renderReviews();
+    }
+
+    function saveReviews() {
+      localStorage.setItem('brewReviews', JSON.stringify(reviews));
+    }
+
+    // render reviews and update average summary
+    function renderReviews() {
+      const container = document.getElementById('reviewsList');
+      if (!container) return;
+      if (reviews.length === 0) {
+        container.innerHTML = `<div style="text-align:center; padding:2rem;">✨ No reviews yet, be the first to share! ✨</div>`;
+      } else {
+        container.innerHTML = reviews.map(rev => `
+          <div class="review-card" data-id="${rev.id}">
+            <div class="review-content">
+              <div class="review-name">${escapeHtml(rev.name)}</div>
+              <div class="review-stars">${getStarsHtml(rev.rating)}</div>
+              <div class="review-comment">“${escapeHtml(rev.comment)}”</div>
+              <small style="color:#b48c6c;">${rev.date || 'just now'}</small>
+            </div>
+            <button class="delete-review" onclick="deleteReview(${rev.id})"><i class="fas fa-trash-alt"></i></button>
+          </div>
+        `).join('');
+      }
+      updateRatingSummary();
+    }
+
+    function getStarsHtml(rating) {
+      let full = Math.floor(rating);
+      let half = (rating % 1) >= 0.5 ? 1 : 0;
+      let stars = '';
+      for (let i=0; i<full; i++) stars += '<i class="fas fa-star"></i>';
+      if (half) stars += '<i class="fas fa-star-half-alt"></i>';
+      for (let i=full+half; i<5; i++) stars += '<i class="far fa-star"></i>';
+      return stars;
+    }
+
+    function updateRatingSummary() {
+      if (reviews.length === 0) {
+        document.getElementById('avgRatingDisplay').innerText = '0.0';
+        document.getElementById('avgStars').innerHTML = '☆☆☆☆☆';
+        document.getElementById('totalReviewsCount').innerText = '0 reviews';
+        return;
+      }
+      let sum = reviews.reduce((acc, r) => acc + r.rating, 0);
+      let avg = sum / reviews.length;
+      document.getElementById('avgRatingDisplay').innerText = avg.toFixed(1);
+      const fullStarsCount = Math.round(avg);
+      let starsHtml = '';
+      for (let i=0;i<5;i++) {
+        starsHtml += (i < fullStarsCount) ? '★' : '☆';
+      }
+      document.getElementById('avgStars').innerHTML = starsHtml;
+      document.getElementById('totalReviewsCount').innerText = `${reviews.length} ${reviews.length === 1 ? 'review' : 'reviews'}`;
+    }
+
+    window.deleteReview = function(id) {
+      reviews = reviews.filter(r => r.id !== id);
+      saveReviews();
+      renderReviews();
+    };
+
+    // star selector widget value
+    let currentRatingValue = 0;
+    function setupStarSelector() {
+      const stars = document.querySelectorAll('#starSelector i');
+      const ratingInput = document.getElementById('selectedRating');
+      function updateStars(value) {
+        stars.forEach((star, idx) => {
+          const starValue = parseInt(star.getAttribute('data-value'));
+          if (starValue <= value) {
+            star.classList.remove('far');
+            star.classList.add('fas', 'selected');
+          } else {
+            star.classList.remove('fas', 'selected');
+            star.classList.add('far');
+          }
+        });
+        currentRatingValue = value;
+        ratingInput.value = value;
+      }
+      stars.forEach(star => {
+        star.addEventListener('click', (e) => {
+          const val = parseInt(star.getAttribute('data-value'));
+          updateStars(val);
+        });
+        star.addEventListener('mouseenter', (e) => {
+          const hoverVal = parseInt(star.getAttribute('data-value'));
+          stars.forEach((s, idx) => {
+            const sVal = parseInt(s.getAttribute('data-value'));
+            if (sVal <= hoverVal) {
+              s.classList.remove('far');
+              s.classList.add('fas');
+            } else {
+              s.classList.remove('fas');
+              s.classList.add('far');
+            }
+          });
+        });
+      });
+      document.getElementById('starSelector').addEventListener('mouseleave', () => {
+        updateStars(currentRatingValue);
+      });
+      updateStars(0);
+    }
+
+    function addNewReview(event) {
+      const nameInput = document.getElementById('reviewName');
+      const commentInput = document.getElementById('reviewComment');
+      const name = nameInput.value.trim();
+      const comment = commentInput.value.trim();
+      let rating = currentRatingValue;
+      if (!name) {
+        alert("Please enter your name 💫");
+        return;
+      }
+      if (rating === 0) {
+        alert("Select a star rating before submitting!");
+        return;
+      }
+      if (!comment) {
+        alert("Share a short review, we'd love to hear!");
+        return;
+      }
+      const newReview = {
+        id: Date.now(),
+        name: name,
+        rating: rating,
+        comment: comment,
+        date: new Date().toLocaleDateString()
+      };
+      reviews.unshift(newReview);
+      saveReviews();
+      renderReviews();
+      // reset form
+      nameInput.value = '';
+      commentInput.value = '';
+      currentRatingValue = 0;
+      const ratingInput = document.getElementById('selectedRating');
+      ratingInput.value = 0;
+      const stars = document.querySelectorAll('#starSelector i');
+      stars.forEach(star => {
+        star.classList.remove('fas', 'selected');
+        star.classList.add('far');
+      });
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return str.replace(/[&<>]/g, function(m) {
+        if (m === '&') return '&amp;';
+        if (m === '<') return '&lt;';
+        if (m === '>') return '&gt;';
+        return m;
+      }).replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, function(c) {
+        return c;
+      });
+    }
+
+    // mobile toggle
+    function initMobileNav() {
+      const toggleBtn = document.getElementById('mobileToggle');
+      const navLinks = document.getElementById('navLinks');
+      if (toggleBtn && navLinks) {
+        toggleBtn.addEventListener('click', () => {
+          navLinks.classList.toggle('active');
+        });
+        document.querySelectorAll('.nav-links a').forEach(link => {
+          link.addEventListener('click', () => {
+            navLinks.classList.remove('active');
+          });
+        });
+      }
+    }
+
+    // smooth anchor scroll
+    document.querySelectorAll('.nav-links a, .btn[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const targetId = this.getAttribute('href');
+        if (targetId && targetId !== "#" && targetId.startsWith('#')) {
+          const targetEl = document.querySelector(targetId);
+          if (targetEl) {
+            e.preventDefault();
+            targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }
+      });
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadMenu();
+      loadReviewsFromStorage();
+      setupStarSelector();
+      initMobileNav();
+      const submitBtn = document.getElementById('submitReviewBtn');
+      if (submitBtn) submitBtn.addEventListener('click', addNewReview);
+      // highlight nav active on scroll
+      window.addEventListener('scroll', () => {
+        const sections = document.querySelectorAll('section');
+        let current = '';
+        sections.forEach(section => {
+          const sectionTop = section.offsetTop - 120;
+          if (pageYOffset >= sectionTop) {
+            current = section.getAttribute('id');
+          }
+        });
+        document.querySelectorAll('.nav-links a').forEach(link => {
+          link.classList.remove('active');
+          const href = link.getAttribute('href').substring(1);
+          if (href === current) link.classList.add('active');
+        });
+      });
+    });
+  </script>
+</body>
+</html>
